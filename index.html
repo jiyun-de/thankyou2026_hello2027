@@ -53,6 +53,10 @@ section[data-view].on{display:block}
 /* home: poster as background */
 .bgp{position:fixed;inset:-40px;z-index:-1;background:#8e1d1f url(poster.webp) center/cover;filter:blur(28px) brightness(.7);display:none}
 body.home .bgp{display:block}
+/* sub pages: same poster as page background */
+body:not(.home) .bgp{display:block;inset:0;background:#8e1d1f url(poster-bg.webp) center top/cover no-repeat;filter:none}
+body:not(.home) .bgp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(116,20,22,.78) 0,rgba(116,20,22,.5) 260px,rgba(90,16,18,.42) 100%)}
+body:not(.home) header{text-shadow:0 2px 12px rgba(60,8,10,.55)}
 body.home>nav,body.home>footer{display:none}
 body.home main.wrap{max-width:none;padding:0}
 section[data-view=home].on{padding:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center}
