@@ -55,7 +55,9 @@ section[data-view].on{display:block}
 body.home .bgp{display:block}
 body.home>nav,body.home>footer{display:none}
 body.home main.wrap{max-width:none;padding:0}
-section[data-view=home].on{padding:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;background:url(poster-ext.webp) center center/min(100%,760px) auto no-repeat}
+section[data-view=home].on{padding:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;background:url(poster-ext.webp) center calc(50% - 41px)/min(100%,760px) auto no-repeat}
+.contact{box-sizing:border-box;width:min(calc(100% - 32px),560px);height:56px;margin:12px auto 14px;padding:0 18px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;background:rgba(253,241,220,.95);color:#5a1a1c;font-size:clamp(13px,3.4vw,15px);font-weight:700;line-height:1.35;word-break:keep-all;box-shadow:0 6px 18px rgba(60,0,0,.28)}
+.contact b{color:#8B1E24;font-weight:900}
 .stage{position:relative;width:min(100%,760px);margin:0 auto;aspect-ratio:1415/2000;background:#8e1d1f url(poster-clean.webp) top center/100% auto no-repeat;container-type:inline-size}
 .ptitle{position:absolute;left:5.3%;top:2.2%;right:4%;color:#fdf1dc}
 .ptitle h1{margin:0;font-weight:900;font-size:6.6cqw;line-height:1.06;letter-spacing:-.02em;text-shadow:0 .3cqw 0 rgba(90,10,14,.25)}
@@ -329,6 +331,7 @@ body:not(.home) section[data-view] .card{margin-top:clamp(16px,2.6vw,24px)}
       <div class="ptitle"><h1>Thank you 2026,<br>Hello 2027<small>우리의 여정</small></h1></div>
       <div class="hnav" data-tabs></div>
     </div>
+    <p class="contact"><span>문의사항은 <b>콘텐츠디자인팀 박지윤</b>에게 메일 또는 Teams로 연락 주세요.</span></p>
   </section>
 
   <section data-view="info">
