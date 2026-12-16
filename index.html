@@ -289,6 +289,11 @@ body:not(.home) footer{text-shadow:0 1px 8px rgba(70,10,12,.6)}
 .grp-out.wait{color:var(--sub);font-weight:700}
 .bring .gx .own{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fff8e6;color:#8B1E24;font-weight:700;font-size:16px;line-height:1.45;border:2px dashed #8B1E24}
 .bring .gx .own b{display:inline;font-size:inherit;margin:0;font-weight:900;color:inherit}
+.m .best{display:flex;gap:12px;align-items:flex-start;margin:12px 0 4px;padding:14px 16px;border-radius:16px;background:#D9A036;color:#2b1700;border:2.5px solid #8B1E24;box-shadow:3px 4px 0 rgba(139,30,36,.25)}
+.m .best .bi{font-size:30px;line-height:1;flex:none;margin-top:2px}
+.m .best em{display:inline-block;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.04em;color:#fdf1dc;background:#8B1E24;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.m .best p{margin:0;font-size:16.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+.m .best b{color:#8B1E24;font-weight:900;font-size:1.1em;background:linear-gradient(transparent 60%,rgba(255,248,230,.85) 60%)}
 </style>
 </head>
 <body>
@@ -413,9 +418,9 @@ const PARK=[
   ]}
 ];
 const M=[
-  {t:'여정의 만찬',w:'빌리지 내 먹거리 부스',d:'팀원이 함께 먹을 메뉴를 골라 나눠 먹으며, 여정 대화 카드로 올해 있었던 이야기를 나눠요. 대화가 끝나면 조별로 베스트 답변 1명을 뽑아 그 답변을 올려 주세요.',p:'식사 사진 + 조별 베스트 답변 1개',btn:'답변 제출하기',deck:1},
+  {t:'여정의 만찬',w:'빌리지 내 먹거리 부스',d:'팀원이 함께 먹을 메뉴를 골라 나눠 먹으며, 여정 대화 카드로 올해 있었던 이야기를 나눠요.',best:'대화가 끝나면 조별로 <b>베스트 답변 1명</b>을 뽑아 그 답변을 패들렛에 올려 주세요!',p:'식사 사진 + 조별 베스트 답변 1개',btn:'답변 제출하기',deck:1},
   {t:'첫눈 기록',w:'대형 트리 · 종탑 주변',d:'17:00 스노잉 타임에 눈이 내리는 순간, 팀원 전원이 나오는 5초 이내 영상을 촬영해요.',p:'영상',btn:'영상 제출하기',tag:'17:00 스노잉 타임 — 놓치지 마세요'},
-  {t:'2025년과 2027년의 우리 팀에게',w:'자유 (식사 자리 권장)',d:'2025년의 우리 팀에게, 2027년의 우리 팀에게 보내는 메시지를 각자 적고 서로 공유해요. 조별로 베스트 답변 1명을 뽑아 그 메시지를 올려 주세요.',p:'조별 베스트 답변 1개',btn:'답변 제출하기'}
+  {t:'2025년과 2027년의 우리 팀에게',w:'자유 (식사 자리 권장)',d:'2025년의 우리 팀에게, 2027년의 우리 팀에게 보내는 메시지를 각자 적고 서로 공유해요.',best:'공유한 메시지 중 조별로 <b>베스트 답변 1명</b>을 뽑아 그 메시지를 패들렛에 올려 주세요!',p:'조별 베스트 답변 1개',btn:'답변 제출하기'}
 ];
 // 패들렛 링크: 아래 따옴표 안에 주소를 넣으면 모든 버튼이 연결돼요.
 const PADLET='https://padlet.com/info_76jb/thank-you-2026-hello-2027-s026fb0fit0axq24l8qu';
@@ -467,6 +472,7 @@ ms.innerHTML=M.map((m,i)=>`<article class="m${done[i]?' done':''}" id="m${i}">
     <h3>${esc(m.t)}</h3>
     <p class="where">${esc(m.w)}</p>
     <p>${esc(m.d)}</p>
+    ${m.best?`<div class="best"><span class="bi" aria-hidden="true">🏆</span><div><em>조별 필수</em><p>${m.best}</p></div></div>`:''}
     ${m.tag?`<span class="tag">${esc(m.tag)}</span>`:''}
     ${m.deck?`<div class="deck scene">${SCENE}<b>여정 대화 카드</b>
       <div class="gb" id="gb" role="button" tabindex="0" aria-label="${REVEAL?'선물 상자 열기':'선물 상자 · 추후 공개'}"><span class="rib"></span><span class="ribh"></span>
