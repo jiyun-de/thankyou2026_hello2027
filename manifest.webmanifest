@@ -1,7 +1,7 @@
 {
-  "name": "Thank you, 2026",
-  "short_name": "Thank you 2026",
-  "description": "2026, 우리의 여정 — 연말 행사 안내",
+  "name": "Thank you 2026, Hello 2027",
+  "short_name": "Hello 2027",
+  "description": "우리의 여정 — 연말 행사 안내",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
