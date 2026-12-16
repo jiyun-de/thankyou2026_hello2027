@@ -73,7 +73,7 @@ section[data-view=home].on{padding:0;min-height:100vh;min-height:100dvh;display:
 :root[data-theme=dark] .info h3{color:#7fd0b0}
 .info p{margin:0 0 6px}
 .info ul{margin:0;padding-left:1.2em}
-.info .big{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.info .big{word-break:keep-all;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
 .warn{margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#fff4d6;color:#4a3500;font-size:15px}
 .fine{margin:14px 0 0!important;font-size:13px;color:var(--sub)}
 .sub2{font-weight:700;color:var(--sub);font-size:14px}
@@ -326,10 +326,10 @@ body:not(.home) footer{text-shadow:0 1px 8px rgba(70,10,12,.6)}
       <p class="lede">출발 전에 꼭 확인해 주세요.</p>
       <div class="info">
         <article><h3>내 조 확인하기</h3><div>
-          <p class="big">사번을 입력하면 내 조를 알려 드려요</p>
+          <p class="big">이름을 입력하면 내 조를 알려 드려요</p>
           <form class="grp" id="grpForm" autocomplete="off" novalidate>
-            <label for="grpId" class="sr">사번</label>
-            <input id="grpId" name="id" type="text" inputmode="numeric" placeholder="사번 입력" autocomplete="off" spellcheck="false" required>
+            <label for="grpId" class="sr">이름</label>
+            <input id="grpId" name="id" type="text" placeholder="이름 입력 (예: 홍길동)" autocomplete="off" spellcheck="false" required>
             <button type="submit">확인</button>
           </form>
           <p class="grp-out" id="grpOut" role="status" aria-live="polite"></p>
@@ -425,20 +425,21 @@ const M=[
 ];
 // 패들렛 링크: 아래 따옴표 안에 주소를 넣으면 모든 버튼이 연결돼요.
 const PADLET='https://padlet.com/info_76jb/thank-you-2026-hello-2027-s026fb0fit0axq24l8qu';
-/* 조 편성: { '사번': '조' } 형식. 엑셀 받으면 채워 넣어요. 비어 있으면 '준비 중' 안내가 나와요. */
-const GROUPS={};
+/* 조 편성: 이름은 그대로 저장하지 않고 sha256('ty2026:'+이름) 앞 16자리로 바꿔 넣었어요. 값은 당일 팀(A~K). */
+const GROUPS={"ff92eb6d01056ed9":"A","78f4509b10a2cb5f":"A","96191b7d12e7943d":"A","a9a10857b046f319":"A","dad23067dc3685a1":"A","2d3565eaef41d879":"A","b872c58abd43362f":"A","2f86ee8dc73d8394":"A","725edb4073b7444e":"B","35b09401245b0e13":"B","32c487d5bab560b2":"B","c4e26fc62c0805e2":"B","4d2bed2ffc1f08c7":"B","263cac35f2847fd5":"B","f127090725b83154":"C","d652bd6de9e5c8a1":"C","a5075e13e1a1c05c":"C","93b508d4340ab89c":"C","c8a4716d2e8ba996":"C","3718d15f171601c3":"C","e702dbc1f00cce58":"D","69068eb6eb63080c":"D","bc23a2af72e4776f":"D","7c0a925b8078b141":"D","27d84ef5d5cfab5d":"D","e27f1f533f4c6496":"D","1ea9a49dfa8c0d84":"E","cdcd9ae61d59162e":"E","1efee412d87e35f4":"E","f3fa4d8e9eb24d54":"E","29717619002b8189":"E","7627814d51a73cae":"E","1f0ea1c2732175ac":"E","d033908974736148":"E","e49170b0f75628f7":"F","1a4409ec5988713a":"F","8701ddf151aa51af":"F","f3d5357ab76899bb":"F","7b5ae4389330ca8f":"F","23670837e5b226c0":"F","f8db7550d58c270e":"F","be287c16e0df862c":"F","0578fc8180669ae8":"G","e35b31e1db16d687":"G","c9fd6a77654e0000":"G","f1cd03c95b9afaf7":"G","dbb63a580b10e28c":"G","86b630e3ee2eac31":"G","863b23b9700a73b0":"G","afd03bf0b97db14c":"G","c179dfb2b20230c0":"H","f7464490dcdafbe5":"H","1bdfa6eac870134e":"H","a45fa2173cf4cedb":"H","134345b12b2ae01a":"H","42d31d1086d558f9":"H","602a49a1dc63cf80":"H","273354d352c16845":"I","aaa22cac33dec020":"I","784dc0778d24c10c":"I","810c6d41db7d6757":"I","0de03f025ad5d603":"I","65687b240712e3c3":"I","fda4e2c4f470da58":"I","977c8fa745efdec6":"I","0941235268e8fa7c":"J","ed4f0964878e5eb9":"J","4dd9b579a7d5816a":"J","c78546ceac710a77":"J","ca36dcf3887ccbc2":"J","3b457baf2560253e":"J","11c5f23097186da2":"K","857cbcd24969363e":"K","a6259ce248356c5b":"K","f9c36cfda2d327b2":"K","f7dfd348a1deed56":"K"};
 (()=>{
   const f=document.getElementById('grpForm'),inp=document.getElementById('grpId'),out=document.getElementById('grpOut');
   if(!f)return;
-  const norm=v=>String(v).trim().replace(/\s+/g,'').toUpperCase();
-  const map={};for(const k in GROUPS)map[norm(k)]=GROUPS[k];
-  f.addEventListener('submit',e=>{
+  const norm=v=>String(v).normalize('NFC').replace(/\s+/g,'');
+  const map=GROUPS;
+  const hash=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ty2026:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)};
+  f.addEventListener('submit',async e=>{
     e.preventDefault();
     const id=norm(inp.value);out.className='grp-out';
-    if(!id){out.classList.add('no');out.textContent='사번을 입력해 주세요.';inp.focus();return;}
+    if(!id){out.classList.add('no');out.textContent='이름을 입력해 주세요.';inp.focus();return;}
     if(!Object.keys(map).length){out.classList.add('wait');out.textContent='조 편성 명단을 준비 중이에요. 곧 확인할 수 있어요.';return;}
-    const g=map[id];
-    if(g==null){out.classList.add('no');out.textContent='사번을 찾을 수 없어요. 다시 확인해 주세요.';return;}
+    const g=map[await hash(id)];
+    if(g==null){out.classList.add('no');out.textContent='명단에서 이름을 찾을 수 없어요. 이름을 다시 확인해 주세요.';return;}
     const label=/조$/.test(String(g))?String(g):g+'조';
     out.classList.add('ok');out.innerHTML='';const sp=document.createElement('span');sp.textContent='내 조는';const b=document.createElement('b');b.textContent=label;out.append(sp,b);
   });
