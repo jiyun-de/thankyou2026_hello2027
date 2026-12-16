@@ -306,7 +306,7 @@ section[data-view=missions].locked .card>*:not(.lockbox){display:none}
 /* sub pages: full-width poster background, menu under the title like home */
 body:not(.home) .bgp{display:block}
 body:not(.home)>nav{display:none}
-body:not(.home) section[data-view]:not([data-view=home]).on{margin:0 calc(50% - 50vw);padding:0 max(18px,calc(50vw - 380px)) 64px;background:linear-gradient(180deg,rgba(147,36,38,.82) 0,rgba(147,36,38,.62) 130px,rgba(147,36,38,0) 215px) top center/min(100vw,760px) 215px no-repeat,url(poster-sub.webp) top center/min(100vw,760px) auto no-repeat}
+body:not(.home) section[data-view]:not([data-view=home]).on{margin:0 calc(50% - 50vw);min-height:calc(min(100vw,760px) * 1640 / 1415);box-sizing:border-box;padding:0 max(18px,calc(50vw - 380px)) 64px;background:linear-gradient(180deg,rgba(147,36,38,.82) 0,rgba(147,36,38,.62) 130px,rgba(147,36,38,0) 215px) top center/min(100vw,760px) 215px no-repeat,url(poster-sub.webp) top center/min(100vw,760px) auto no-repeat}
 body:not(.home) header{padding:max(14px,min(3.2vw,26px)) 0 0 max(0px,min(40px,calc(5.3vw - 18px)));text-shadow:0 2px 12px rgba(70,10,12,.7)}
 body:not(.home) header h1{font-size:clamp(40px,8.6vw,58px)}
 body:not(.home) header p{margin-top:6px;font-size:clamp(15px,2.4vw,22px)}
