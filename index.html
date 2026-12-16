@@ -282,6 +282,7 @@ body:not(.home) footer{text-shadow:0 1px 8px rgba(70,10,12,.6)}
 .grp-out.ok b{font-size:28px;font-weight:900;color:#fff}
 .grp-out.no{color:#8B1E24;font-weight:700}
 .grp-out.wait{color:var(--sub);font-weight:700}
+.grp-note{margin:0 0 8px;font-size:14px;font-weight:700;color:#1B4D3E}
 .bring .gx .own{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fff8e6;color:#8B1E24;font-weight:700;font-size:16px;line-height:1.45;border:2px dashed #8B1E24}
 .bring .gx .own b{display:inline;font-size:inherit;margin:0;font-weight:900;color:inherit}
 .m .best{display:flex;gap:12px;align-items:flex-start;margin:12px 0 4px;padding:14px 16px;border-radius:16px;background:#D9A036;color:#2b1700;border:2.5px solid #8B1E24;box-shadow:3px 4px 0 rgba(139,30,36,.25)}
@@ -344,12 +345,13 @@ body:not(.home) section[data-view] .card{margin-top:clamp(16px,2.6vw,24px)}
       <h2>NOTICE</h2>
       <p class="lede">출발 전에 꼭 확인해 주세요.</p>
       <div class="info">
-        <article><h3>내 조 확인하기</h3><div>
-          <p class="big">성함을 입력하시면 조를 알려드려요</p>
+        <article><h3>나의 나라 확인하기</h3><div>
+          <p class="big">성함을 입력하시면 오늘 함께 여행할 나라를 알려드려요</p>
+          <p class="grp-note">✈️ 크리스마스 빌리지에 도착하면 확인해 주세요</p>
           <form class="grp" id="grpForm" autocomplete="off" novalidate>
             <label for="grpId" class="sr">성함</label>
             <input id="grpId" name="id" type="text" placeholder="성함 입력 (예: 홍길동)" autocomplete="off" spellcheck="false" required>
-            <button type="submit">확인</button>
+            <button type="submit">여권 받기</button>
           </form>
           <p class="grp-out" id="grpOut" role="status" aria-live="polite"></p>
         </div></article>
@@ -446,8 +448,8 @@ const M=[
 ];
 // 패들렛 링크: 아래 따옴표 안에 주소를 넣으면 모든 버튼이 연결돼요.
 const PADLET='https://padlet.com/info_76jb/thank-you-2026-hello-2027-s026fb0fit0axq24l8qu';
-/* 조 편성: 이름은 그대로 저장하지 않고 sha256('ty2026:'+이름) 앞 16자리로 바꿔 넣었어요. 값은 당일 팀(A~K). */
-const GROUPS={"ff92eb6d01056ed9":"A","78f4509b10a2cb5f":"A","96191b7d12e7943d":"A","a9a10857b046f319":"A","dad23067dc3685a1":"A","2d3565eaef41d879":"A","b872c58abd43362f":"A","2f86ee8dc73d8394":"A","725edb4073b7444e":"B","35b09401245b0e13":"B","32c487d5bab560b2":"B","c4e26fc62c0805e2":"B","4d2bed2ffc1f08c7":"B","263cac35f2847fd5":"B","f127090725b83154":"C","d652bd6de9e5c8a1":"C","a5075e13e1a1c05c":"C","93b508d4340ab89c":"C","c8a4716d2e8ba996":"C","3718d15f171601c3":"C","e702dbc1f00cce58":"D","69068eb6eb63080c":"D","bc23a2af72e4776f":"D","7c0a925b8078b141":"D","27d84ef5d5cfab5d":"D","e27f1f533f4c6496":"D","1ea9a49dfa8c0d84":"E","cdcd9ae61d59162e":"E","1efee412d87e35f4":"E","f3fa4d8e9eb24d54":"E","29717619002b8189":"E","7627814d51a73cae":"E","1f0ea1c2732175ac":"E","d033908974736148":"E","e49170b0f75628f7":"F","1a4409ec5988713a":"F","8701ddf151aa51af":"F","f3d5357ab76899bb":"F","7b5ae4389330ca8f":"F","23670837e5b226c0":"F","f8db7550d58c270e":"F","be287c16e0df862c":"F","0578fc8180669ae8":"G","e35b31e1db16d687":"G","c9fd6a77654e0000":"G","f1cd03c95b9afaf7":"G","dbb63a580b10e28c":"G","86b630e3ee2eac31":"G","863b23b9700a73b0":"G","afd03bf0b97db14c":"G","c179dfb2b20230c0":"H","f7464490dcdafbe5":"H","1bdfa6eac870134e":"H","a45fa2173cf4cedb":"H","134345b12b2ae01a":"H","42d31d1086d558f9":"H","602a49a1dc63cf80":"H","273354d352c16845":"I","aaa22cac33dec020":"I","784dc0778d24c10c":"I","810c6d41db7d6757":"I","0de03f025ad5d603":"I","65687b240712e3c3":"I","fda4e2c4f470da58":"I","977c8fa745efdec6":"I","0941235268e8fa7c":"J","ed4f0964878e5eb9":"J","4dd9b579a7d5816a":"J","c78546ceac710a77":"J","ca36dcf3887ccbc2":"J","3b457baf2560253e":"J","11c5f23097186da2":"K","857cbcd24969363e":"K","a6259ce248356c5b":"K","f9c36cfda2d327b2":"K","f7dfd348a1deed56":"K"};
+/* 나라(랜덤 조) 명단: 이름은 그대로 저장하지 않고 sha256('ty2026:'+이름) 앞 16자리로 바꿔 넣어요. 값은 나라 이름(예: '🇫🇷 프랑스'). 비어 있으면 '준비 중' 안내가 나와요. */
+const GROUPS={};
 (()=>{
   const f=document.getElementById('grpForm'),inp=document.getElementById('grpId'),out=document.getElementById('grpOut');
   if(!f)return;
@@ -458,11 +460,10 @@ const GROUPS={"ff92eb6d01056ed9":"A","78f4509b10a2cb5f":"A","96191b7d12e7943d":"
     e.preventDefault();
     const id=norm(inp.value);out.className='grp-out';
     if(!id){out.classList.add('no');out.textContent='성함을 입력해 주세요.';inp.focus();return;}
-    if(!Object.keys(map).length){out.classList.add('wait');out.textContent='조 편성 명단을 준비 중이에요. 곧 확인할 수 있어요.';return;}
+    if(!Object.keys(map).length){out.classList.add('wait');out.textContent='나라 명단을 준비 중이에요. 크리스마스 빌리지에 도착하면 확인해 주세요.';return;}
     const g=map[await hash(id)];
-    if(g==null){out.classList.add('no');out.textContent='명단에서 성함을 찾을 수 없어요. 다시 확인해 주세요.';return;}
-    const label=/조$/.test(String(g))?String(g):g+'조';
-    out.classList.add('ok');out.innerHTML='';const sp=document.createElement('span');sp.textContent='내 조는';const b=document.createElement('b');b.textContent=label;out.append(sp,b);
+    if(g==null){out.classList.add('no');out.textContent='탑승객 명단에서 성함을 찾을 수 없어요. 다시 확인해 주세요.';return;}
+    out.classList.add('ok');out.innerHTML='';const sp=document.createElement('span');sp.textContent='🛂 나의 나라는';const b=document.createElement('b');b.textContent=String(g);out.append(sp,b);
   });
 })();
 const ICONS=['<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 14c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M42 14c-3 4 3 6 0 10" stroke="#b7a99a" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="50" rx="27" ry="6" fill="#fdf1dc" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 32h46c0 12-10 20-23 20S9 44 9 32Z" fill="#d8322f" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 36h42" stroke="#fdf1dc" stroke-width="3"/><ellipse cx="32" cy="32" rx="23" ry="5" fill="#f2c14e" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="31" r="2.6" fill="#3a8a4f"/><circle cx="37" cy="32" r="2.4" fill="#e2483f"/><path d="M44 26l14-18M48 28l14-17" stroke="#3b2219" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>','<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="24" width="36" height="28" rx="5" fill="#2f7a5f" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 32l14-8v28l-14-8Z" fill="#1d5c48" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="38" r="8" fill="#fdf1dc" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="38" r="3.4" fill="#3b2219"/><circle cx="12" cy="29" r="2" fill="#e2483f"/><g stroke="#3b2219" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M46 4v16M39 8l14 8M39 16l14-8"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 4v16M39 8l14 8M39 16l14-8"/></g></svg>','<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="38" rx="5" fill="#fdf1dc" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 19l25 19 25-19" fill="none" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 52l18-16M57 52 39 36" fill="none" stroke="#3b2219" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 44c-6-4-9-7-9-10a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-3 6-9 10Z" fill="#d8322f" stroke="#3b2219" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 4l1.8 4.4 4.7.4-3.6 3 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3 4.7-.4Z" fill="#f2c14e" stroke="#3b2219" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>'];
