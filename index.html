@@ -336,10 +336,10 @@ section[data-view=missions].locked .card>*:not(.lockbox){display:none}
       <p class="lede">출발 전에 꼭 확인해 주세요.</p>
       <div class="info">
         <article><h3>내 조 확인하기</h3><div>
-          <p class="big">이름을 입력하면 내 조를 알려 드려요</p>
+          <p class="big">성함을 입력하면 내 조를 알려 드려요</p>
           <form class="grp" id="grpForm" autocomplete="off" novalidate>
-            <label for="grpId" class="sr">이름</label>
-            <input id="grpId" name="id" type="text" placeholder="이름 입력 (예: 홍길동)" autocomplete="off" spellcheck="false" required>
+            <label for="grpId" class="sr">성함</label>
+            <input id="grpId" name="id" type="text" placeholder="성함 입력 (예: 홍길동)" autocomplete="off" spellcheck="false" required>
             <button type="submit">확인</button>
           </form>
           <p class="grp-out" id="grpOut" role="status" aria-live="polite"></p>
@@ -446,10 +446,10 @@ const GROUPS={"ff92eb6d01056ed9":"A","78f4509b10a2cb5f":"A","96191b7d12e7943d":"
   f.addEventListener('submit',async e=>{
     e.preventDefault();
     const id=norm(inp.value);out.className='grp-out';
-    if(!id){out.classList.add('no');out.textContent='이름을 입력해 주세요.';inp.focus();return;}
+    if(!id){out.classList.add('no');out.textContent='성함을 입력해 주세요.';inp.focus();return;}
     if(!Object.keys(map).length){out.classList.add('wait');out.textContent='조 편성 명단을 준비 중이에요. 곧 확인할 수 있어요.';return;}
     const g=map[await hash(id)];
-    if(g==null){out.classList.add('no');out.textContent='명단에서 이름을 찾을 수 없어요. 이름을 다시 확인해 주세요.';return;}
+    if(g==null){out.classList.add('no');out.textContent='명단에서 성함을 찾을 수 없어요. 다시 확인해 주세요.';return;}
     const label=/조$/.test(String(g))?String(g):g+'조';
     out.classList.add('ok');out.innerHTML='';const sp=document.createElement('span');sp.textContent='내 조는';const b=document.createElement('b');b.textContent=label;out.append(sp,b);
   });
