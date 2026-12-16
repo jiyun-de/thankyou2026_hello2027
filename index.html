@@ -294,6 +294,12 @@ body:not(.home) footer{text-shadow:0 1px 8px rgba(70,10,12,.6)}
 .m .best em{display:inline-block;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.04em;color:#fdf1dc;background:#8B1E24;border-radius:999px;padding:2px 10px;margin-bottom:6px}
 .m .best p{margin:0;font-size:16.5px;font-weight:700;line-height:1.5;word-break:keep-all}
 .m .best b{color:#8B1E24;font-weight:900;font-size:1.1em;background:linear-gradient(transparent 60%,rgba(255,248,230,.85) 60%)}
+.due{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:-8px 0 24px;padding:14px 18px;border-radius:16px;background:#1B4D3E;color:#fdf1dc;box-shadow:0 10px 24px rgba(110,45,25,.16)}
+.due .dt{font-weight:900;font-size:16px}
+.due b{font-size:28px;font-weight:900;color:#f2c14e;font-variant-numeric:tabular-nums;line-height:1}
+.due .dd{flex-basis:100%;font-size:14px;opacity:.92}
+.due .left{display:none;flex-basis:100%;font-size:14px;font-weight:900;color:#f2c14e}
+.due .left.show{display:block}
 </style>
 </head>
 <body>
@@ -372,13 +378,8 @@ body:not(.home) footer{text-shadow:0 1px 8px rgba(70,10,12,.6)}
     <div class="card">
       <h2>MISSION</h2>
       <p class="lede">영화의전당 야외광장에서 팀별로 세 가지 미션을 수행하고, 인증을 남겨주세요. 완료한 미션은 체크해 두면 이 기기에 저장돼요.</p>
+      <div class="due"><span class="dt">⏰ 제출 마감</span><b>17:45</b><span class="dd">사진 · 영상 · 베스트 답변은 각 미션의 제출 버튼으로 패들렛에 올려 주세요.</span><span class="left" id="left"></span></div>
       <div class="ms" id="ms"></div>
-      <div class="submit">
-        <b>17:45</b>
-        <div><strong>제출 마감</strong><span>사진 · 영상 · 베스트 답변은 패들렛으로 제출해 주세요</span></div>
-        <a class="pd" data-pd href="#">미션 제출하기 ↗</a>
-        <div class="left" id="left"></div>
-      </div>
     </div>
   </section>
 
