@@ -251,7 +251,7 @@ body:not(.home)>nav{background:#932426;border-bottom:0;backdrop-filter:none;-web
 body:not(.home)>nav .tabs{padding:4px;border-radius:999px;background:rgba(139,30,36,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(90,30,20,.18)}
 body:not(.home)>nav .tabs a{opacity:.92}
 body:not(.home)>nav .tabs a[aria-current=page]{color:var(--pr)}
-body:not(.home) section[data-view] .card{position:relative;max-width:760px;margin:-34px auto 0;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.6);box-shadow:0 18px 44px rgba(110,45,25,.18),0 2px 8px rgba(110,45,25,.08)}
+body:not(.home) section[data-view] .card{position:relative;max-width:760px;margin:0 auto;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.6);box-shadow:0 18px 44px rgba(110,45,25,.18),0 2px 8px rgba(110,45,25,.08)}
 body:not(.home) .card h2{color:var(--pg)}
 body:not(.home) .card .lede{color:var(--sub)}
 body:not(.home) .info h3,body:not(.home) .t-time,body:not(.home) .go a b{color:var(--pg)}
@@ -303,12 +303,18 @@ section[data-view=missions].locked .card>*:not(.lockbox){display:none}
 .lockbox .lt b{color:#8B1E24}
 .lockbox .ls{margin:10px 0 0;color:var(--sub);word-break:keep-all}
 .lockbox .lc{display:inline-block;margin:18px 0 0;padding:10px 20px;border-radius:999px;background:#1B4D3E;color:#f2c14e;font-weight:900;font-variant-numeric:tabular-nums}
-/* sub pages: poster banner at the same scale as home */
+/* sub pages: full-width poster background, menu under the title like home */
 body:not(.home) .bgp{display:block}
-body:not(.home) header{position:relative;max-width:760px;margin:0 auto;aspect-ratio:1415/860;padding:clamp(6px,2vw,20px) clamp(18px,5.3%,40px) 0;background:#932426 url(poster-clean.webp) top center/100% auto no-repeat;text-shadow:0 2px 12px rgba(70,10,12,.7)}
-body:not(.home) header h1{font-size:clamp(38px,8.6vw,64px)}
-body:not(.home) header p{margin-top:6px;font-size:clamp(15px,2.4vw,20px)}
-@media(max-width:796px){body:not(.home) header{margin:0 -18px}}
+body:not(.home)>nav{display:none}
+body:not(.home) section[data-view]:not([data-view=home]).on{margin:0 calc(50% - 50vw);padding:0 max(18px,calc(50vw - 380px)) 64px;background:linear-gradient(180deg,rgba(147,36,38,.82) 0,rgba(147,36,38,.55) 110px,rgba(147,36,38,0) 170px) top/100% 170px no-repeat,url(poster-clean.webp) top center/100% auto no-repeat}
+body:not(.home) header{padding:max(14px,3.2vw) 0 0 max(0px,min(40px,calc(5.3vw - 18px)));text-shadow:0 2px 12px rgba(70,10,12,.7)}
+body:not(.home) header h1{font-size:clamp(40px,8.6vw,72px)}
+body:not(.home) header p{margin-top:6px;font-size:clamp(15px,2.4vw,22px)}
+.snav{display:flex;flex-wrap:wrap;gap:clamp(6px,1.6vw,12px);margin:clamp(12px,2.4vw,20px) 0 0}
+.snav a{display:inline-flex;align-items:center;min-height:clamp(40px,6.6vw,50px);padding:0 clamp(14px,3.4vw,26px);border-radius:999px;background:rgba(253,241,220,.96);color:#8B1E24;font-weight:900;font-size:clamp(14px,2.6vw,20px);text-decoration:none;text-shadow:none;box-shadow:0 4px 14px rgba(60,0,0,.35)}
+.snav a[aria-current=page]{background:#1B4D3E;color:#fff}
+.snav a:hover{filter:brightness(1.05);transform:translateY(-1px)}
+body:not(.home) section[data-view] .card{margin-top:clamp(16px,2.6vw,24px)}
 </style>
 </head>
 <body>
@@ -329,6 +335,7 @@ body:not(.home) header p{margin-top:6px;font-size:clamp(15px,2.4vw,20px)}
     <header>
       <h1>Notice</h1>
       <p>우리의 여정 · 주요 안내</p>
+      <div class="snav" data-tabs></div>
     </header>
     <div class="card">
       <h2>NOTICE</h2>
@@ -370,6 +377,7 @@ body:not(.home) header p{margin-top:6px;font-size:clamp(15px,2.4vw,20px)}
     <header>
       <h1>Timetable</h1>
       <p>우리의 여정 · 12:00 – 19:00</p>
+      <div class="snav" data-tabs></div>
     </header>
     <div class="card">
       <h2>TIMETABLE</h2>
@@ -383,6 +391,7 @@ body:not(.home) header p{margin-top:6px;font-size:clamp(15px,2.4vw,20px)}
     <header>
       <h1>Missions</h1>
       <p>여정 2 · 크리스마스 빌리지 (16:30 – 17:50)</p>
+      <div class="snav" data-tabs></div>
     </header>
     <div class="card">
       <h2>MISSION</h2>
