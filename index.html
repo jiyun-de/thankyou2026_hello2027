@@ -378,7 +378,7 @@ body:not(.home) footer{text-shadow:0 1px 8px rgba(70,10,12,.6)}
     <div class="card">
       <h2>MISSION</h2>
       <p class="lede">영화의전당 야외광장에서 팀별로 세 가지 미션을 수행하고, 인증을 남겨주세요. 완료한 미션은 체크해 두면 이 기기에 저장돼요.</p>
-      <div class="due"><span class="dt">⏰ 제출 마감</span><b>17:45</b><span class="dd">사진 · 영상 · 베스트 답변은 각 미션의 제출 버튼으로 패들렛에 올려 주세요.</span><span class="left" id="left"></span></div>
+      <div class="due"><span class="dt">⏰ 제출 마감</span><b>17:45</b><span class="dd">사진 · 영상 · 베스트 답변은 각 미션의 제출 버튼을 눌러 올려 주세요.</span><span class="left" id="left"></span></div>
       <div class="ms" id="ms"></div>
     </div>
   </section>
@@ -483,7 +483,7 @@ ms.innerHTML=M.map((m,i)=>`<article class="m${done[i]?' done':''}" id="m${i}">
       </div>
       <p class="hint" id="gh">${REVEAL?'상자를 눌러 열어 보세요':'상자를 눌러 보세요'}</p>
       ${REVEAL?`<div class="ctl"><button type="button" id="qp">이전</button><span class="dots" id="qd"></span><button type="button" class="nx" id="qx">다음 질문</button></div>`:''}</div>`:''}
-    <dl><dt>인증</dt><dd>${esc(m.p)}</dd><dt>제출</dt><dd>패들렛, 17:45 마감</dd></dl>
+    <dl><dt>인증</dt><dd>${esc(m.p)}</dd></dl>
     <a class="pd" data-pd href="#">${esc(m.btn||'답변 제출하기')} ↗</a>
   </div>
   <label><input type="checkbox" id="c${i}" ${done[i]?'checked':''}><span></span>미션 완료</label>
