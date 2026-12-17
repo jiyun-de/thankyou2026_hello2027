@@ -318,6 +318,42 @@ body:not(.home) header p{margin-top:6px;font-size:clamp(15px,2.4vw,22px)}
 .snav a[aria-current=page]{background:#1B4D3E;color:#fff}
 .snav a:hover{filter:brightness(1.05);transform:translateY(-1px)}
 body:not(.home) section[data-view] .card{margin-top:clamp(16px,2.6vw,24px)}
+/* boarding pass */
+.tk-wrap{max-width:680px;margin:clamp(16px,2.6vw,24px) auto 0;text-align:center}
+.tk-head{margin:0 0 12px;padding:12px 16px;border-radius:16px;color:#fdf1dc;background:rgba(120,24,28,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(60,10,12,.25)}
+.tk-head h2{margin:0;font-size:clamp(22px,4.6vw,30px);font-weight:900}
+.tk-head p{margin:6px 0 0;font-size:14.5px;font-weight:500;line-height:1.5;word-break:keep-all}
+.tk-head p span{font-weight:700;color:#f2c14e}
+.ticket{--tk:#1d3c8f;position:relative;overflow:hidden;text-align:left;background:#d5e6ee;color:var(--tk);border-radius:18px;padding:clamp(16px,4vw,26px) clamp(16px,4.6vw,30px);box-shadow:0 18px 40px rgba(40,20,30,.28);font-family:"Helvetica Neue",Arial,"Noto Sans KR",sans-serif}
+.ticket::before,.ticket::after{content:"";position:absolute;top:63%;width:22px;height:22px;border-radius:50%;background:#7d2a2c;opacity:.55}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.tk-f{display:flex;flex-direction:column;min-width:0}
+.tk-f.r{align-items:flex-end;text-align:right}
+.tk-f small{font-size:clamp(10px,2.5vw,12px);font-weight:700;color:#1f2633;letter-spacing:.02em;text-transform:uppercase}
+.tk-f b{font-weight:400;font-size:clamp(15px,4vw,20px);line-height:1.15;letter-spacing:.01em}
+.tk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tk-logo{height:clamp(22px,6vw,32px);width:auto;margin-top:4px}
+.tk-date{font-size:clamp(22px,6vw,30px)!important}
+.tk-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px;margin:clamp(14px,3.6vw,22px) 0 clamp(12px,3vw,18px)}
+.tk-code{font-size:clamp(46px,13vw,72px)!important;line-height:1!important;letter-spacing:-.01em!important}
+.tk-plane{width:clamp(40px,10vw,56px);height:auto;color:#111;margin-bottom:6px}
+#tkTo{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-row{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;gap:8px}
+.tk-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:12px 18px;margin-top:clamp(14px,3.6vw,20px)}
+.tk-pax input{width:100%;margin-top:2px;padding:4px 0;border:0;border-bottom:2px dashed rgba(29,60,143,.45);background:transparent;color:var(--tk);font:inherit;font-size:clamp(17px,4.6vw,22px);font-weight:500;outline:none;border-radius:0}
+.tk-pax input::placeholder{color:rgba(29,60,143,.45)}
+.tk-pax input:focus{border-bottom-color:#E1002C}
+.tk-air{font-weight:400;font-size:clamp(15px,4vw,20px)}
+.tk-stamp{position:absolute;right:clamp(16px,5vw,34px);top:40%;transform:rotate(-12deg) scale(2.2);opacity:0;padding:4px 12px;border:3px solid #E1002C;border-radius:8px;color:#E1002C;font-weight:900;font-size:clamp(16px,4vw,22px);letter-spacing:.12em;pointer-events:none}
+.ticket.issued .tk-stamp{animation:tkStamp .5s cubic-bezier(.2,1.4,.4,1) .35s forwards}
+.ticket.issued #tkCode,.ticket.issued #tkTo{animation:tkFlip .6s ease-out}
+@keyframes tkStamp{to{opacity:.85;transform:rotate(-12deg) scale(1)}}
+@keyframes tkFlip{0%{opacity:0;transform:translateY(-14px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ticket.issued .tk-stamp{animation:none;opacity:.85;transform:rotate(-12deg)}.ticket.issued #tkCode,.ticket.issued #tkTo{animation:none}}
+.tk-btn{margin:14px auto 0;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;border:0;border-radius:999px;background:#E1002C;color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(120,0,20,.35)}
+.tk-btn:hover{filter:brightness(1.08)}
+.tk-wrap .grp-out{margin:12px auto 0;width:fit-content;max-width:100%}
+.tk-wrap .grp-out.no,.tk-wrap .grp-out.wait{padding:8px 14px;border-radius:12px;background:rgba(253,241,220,.95)}
 </style>
 </head>
 <body>
@@ -345,16 +381,6 @@ body:not(.home) section[data-view] .card{margin-top:clamp(16px,2.6vw,24px)}
       <h2>NOTICE</h2>
       <p class="lede">출발 전에 꼭 확인해 주세요.</p>
       <div class="info">
-        <article><h3>나의 나라 확인하기</h3><div>
-          <p class="big">성함을 입력하시면 오늘 함께 여행할 나라를 알려드려요</p>
-          <p class="grp-note">✈️ 크리스마스 빌리지에 도착하면 확인해 주세요</p>
-          <form class="grp" id="grpForm" autocomplete="off" novalidate>
-            <label for="grpId" class="sr">성함</label>
-            <input id="grpId" name="id" type="text" placeholder="성함 입력 (예: 홍길동)" autocomplete="off" spellcheck="false" required>
-            <button type="submit">여권 받기</button>
-          </form>
-          <p class="grp-out" id="grpOut" role="status" aria-live="polite"></p>
-        </div></article>
         <article><h3>챙겨야 하는 것</h3><div>
           <div class="bring">
             <div><b>신분증</b><span>크리스마스 빌리지 입장에 꼭 필요해요</span></div>
@@ -398,6 +424,31 @@ body:not(.home) section[data-view] .card{margin-top:clamp(16px,2.6vw,24px)}
       <p>여정 2 · 크리스마스 빌리지 (16:30 – 17:50)</p>
       <div class="snav" data-tabs></div>
     </header>
+    <div class="tk-wrap">
+      <div class="tk-head"><h2>나의 나라 확인하기</h2><p>성함을 입력하고 <b>티켓 발권</b>을 누르면 오늘 함께 여행할 나라가 나와요.<br><span>✈️ 크리스마스 빌리지에 도착하면 확인해 주세요</span></p></div>
+      <form class="ticket" id="grpForm" autocomplete="off" novalidate>
+        <div class="tk-top"><img class="tk-logo" src="drb-logo.png" alt="DRB"><div class="tk-f r"><small>DATE</small><b class="tk-date">22DEC</b></div></div>
+        <div class="tk-route">
+          <div class="tk-f"><small>BUSAN</small><b class="tk-code">PUS</b></div>
+          <svg class="tk-plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg>
+          <div class="tk-f r"><small id="tkTo">DESTINATION</small><b class="tk-code" id="tkCode">???</b></div>
+        </div>
+        <div class="tk-row">
+          <div class="tk-f"><small>FLIGHT</small><b>DRB2027</b></div>
+          <div class="tk-f"><small>GATE</small><b>XMAS</b></div>
+          <div class="tk-f"><small>BOARDING</small><b>16:30</b></div>
+          <div class="tk-f"><small>SEAT</small><b>FREE</b></div>
+        </div>
+        <div class="tk-bottom">
+          <div class="tk-f tk-pax"><label for="grpId"><small>PASSENGER</small></label><input id="grpId" name="id" type="text" placeholder="성함을 입력하세요" autocomplete="off" spellcheck="false" maxlength="20" required></div>
+          <div class="tk-f"><small>TERMINAL</small><b>BIFF</b></div>
+          <b class="tk-air">DRB</b>
+        </div>
+        <span class="tk-stamp" aria-hidden="true">ISSUED</span>
+      </form>
+      <button type="submit" form="grpForm" class="tk-btn">티켓 발권 ✈️</button>
+      <p class="grp-out" id="grpOut" role="status" aria-live="polite"></p>
+    </div>
     <div class="card">
       <h2>MISSION</h2>
       <p class="lede">영화의전당 야외광장에서 팀별로 세 가지 미션을 수행하고, 인증을 남겨주세요. 완료한 미션은 체크해 두면 이 기기에 저장돼요.</p>
@@ -456,14 +507,21 @@ const GROUPS={};
   const norm=v=>String(v).normalize('NFC').replace(/\s+/g,'');
   const map=GROUPS;
   const hash=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ty2026:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)};
+  const C={'프랑스':['🇫🇷','FRANCE','PAR'],'영국':['🇬🇧','UNITED KINGDOM','LON'],'미국':['🇺🇸','USA','NYC'],'일본':['🇯🇵','JAPAN','TYO'],'이탈리아':['🇮🇹','ITALY','ROM'],'스페인':['🇪🇸','SPAIN','MAD'],'독일':['🇩🇪','GERMANY','BER'],'네덜란드':['🇳🇱','NETHERLANDS','AMS'],'스위스':['🇨🇭','SWITZERLAND','ZRH'],'오스트리아':['🇦🇹','AUSTRIA','VIE'],'체코':['🇨🇿','CZECHIA','PRG'],'핀란드':['🇫🇮','FINLAND','HEL'],'노르웨이':['🇳🇴','NORWAY','OSL'],'스웨덴':['🇸🇪','SWEDEN','STO'],'덴마크':['🇩🇰','DENMARK','CPH'],'아이슬란드':['🇮🇸','ICELAND','REK'],'그리스':['🇬🇷','GREECE','ATH'],'튀르키예':['🇹🇷','TÜRKIYE','IST'],'터키':['🇹🇷','TÜRKIYE','IST'],'포르투갈':['🇵🇹','PORTUGAL','LIS'],'벨기에':['🇧🇪','BELGIUM','BRU'],'아일랜드':['🇮🇪','IRELAND','DUB'],'헝가리':['🇭🇺','HUNGARY','BUD'],'폴란드':['🇵🇱','POLAND','WAW'],'러시아':['🇷🇺','RUSSIA','MOW'],'이집트':['🇪🇬','EGYPT','CAI'],'모로코':['🇲🇦','MOROCCO','RAK'],'케냐':['🇰🇪','KENYA','NBO'],'남아공':['🇿🇦','SOUTH AFRICA','CPT'],'남아프리카공화국':['🇿🇦','SOUTH AFRICA','CPT'],'인도':['🇮🇳','INDIA','DEL'],'태국':['🇹🇭','THAILAND','BKK'],'베트남':['🇻🇳','VIETNAM','HAN'],'싱가포르':['🇸🇬','SINGAPORE','SIN'],'말레이시아':['🇲🇾','MALAYSIA','KUL'],'인도네시아':['🇮🇩','INDONESIA','JKT'],'필리핀':['🇵🇭','PHILIPPINES','MNL'],'중국':['🇨🇳','CHINA','BJS'],'홍콩':['🇭🇰','HONG KONG','HKG'],'대만':['🇹🇼','TAIWAN','TPE'],'몽골':['🇲🇳','MONGOLIA','ULN'],'아랍에미리트':['🇦🇪','UAE','DXB'],'호주':['🇦🇺','AUSTRALIA','SYD'],'뉴질랜드':['🇳🇿','NEW ZEALAND','AKL'],'캐나다':['🇨🇦','CANADA','YTO'],'멕시코':['🇲🇽','MEXICO','MEX'],'쿠바':['🇨🇺','CUBA','HAV'],'브라질':['🇧🇷','BRAZIL','RIO'],'아르헨티나':['🇦🇷','ARGENTINA','BUE'],'칠레':['🇨🇱','CHILE','SCL'],'페루':['🇵🇪','PERU','LIM']};
+  const tk=f,to=document.getElementById('tkTo'),code=document.getElementById('tkCode');
+  const reset=()=>{tk.classList.remove('issued');to.textContent='DESTINATION';code.textContent='???'};
+  inp.addEventListener('input',()=>{if(tk.classList.contains('issued'))reset();out.className='grp-out';out.textContent=''});
   f.addEventListener('submit',async e=>{
     e.preventDefault();
-    const id=norm(inp.value);out.className='grp-out';
-    if(!id){out.classList.add('no');out.textContent='성함을 입력해 주세요.';inp.focus();return;}
+    const id=norm(inp.value);out.className='grp-out';reset();
+    if(!id){out.classList.add('no');out.textContent='PASSENGER 칸에 성함을 입력해 주세요.';inp.focus();return;}
     if(!Object.keys(map).length){out.classList.add('wait');out.textContent='나라 명단을 준비 중이에요. 크리스마스 빌리지에 도착하면 확인해 주세요.';return;}
     const g=map[await hash(id)];
     if(g==null){out.classList.add('no');out.textContent='탑승객 명단에서 성함을 찾을 수 없어요. 다시 확인해 주세요.';return;}
-    out.classList.add('ok');out.innerHTML='';const sp=document.createElement('span');sp.textContent='🛂 나의 나라는';const b=document.createElement('b');b.textContent=String(g);out.append(sp,b);
+    const name=String(g).replace(/^[^가-힣A-Za-z]+/,'').trim(),c=C[name]||['🌍',name.toUpperCase(),'✈︎'];
+    to.textContent=c[1];code.textContent=c[2];
+    void tk.offsetWidth;tk.classList.add('issued');
+    out.classList.add('ok');out.innerHTML='';const sp=document.createElement('span');sp.textContent='🛂 나의 나라는';const b=document.createElement('b');b.textContent=c[0]+' '+name;out.append(sp,b);
   });
 })();
 const ICONS=['<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 14c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M42 14c-3 4 3 6 0 10" stroke="#b7a99a" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="50" rx="27" ry="6" fill="#fdf1dc" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 32h46c0 12-10 20-23 20S9 44 9 32Z" fill="#d8322f" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 36h42" stroke="#fdf1dc" stroke-width="3"/><ellipse cx="32" cy="32" rx="23" ry="5" fill="#f2c14e" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="31" r="2.6" fill="#3a8a4f"/><circle cx="37" cy="32" r="2.4" fill="#e2483f"/><path d="M44 26l14-18M48 28l14-17" stroke="#3b2219" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>','<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="24" width="36" height="28" rx="5" fill="#2f7a5f" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 32l14-8v28l-14-8Z" fill="#1d5c48" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="38" r="8" fill="#fdf1dc" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="38" r="3.4" fill="#3b2219"/><circle cx="12" cy="29" r="2" fill="#e2483f"/><g stroke="#3b2219" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M46 4v16M39 8l14 8M39 16l14-8"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 4v16M39 8l14 8M39 16l14-8"/></g></svg>','<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="38" rx="5" fill="#fdf1dc" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 19l25 19 25-19" fill="none" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 52l18-16M57 52 39 36" fill="none" stroke="#3b2219" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 44c-6-4-9-7-9-10a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-3 6-9 10Z" fill="#d8322f" stroke="#3b2219" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 4l1.8 4.4 4.7.4-3.6 3 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3 4.7-.4Z" fill="#f2c14e" stroke="#3b2219" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>'];
@@ -558,7 +616,9 @@ function tick(){
   if(isDay&&dl>0&&dl<=75){left.textContent=`마감까지 ${dl}분 남았어요`;left.classList.add('show')}else left.classList.remove('show');
 }
 // 미션 페이지: 12월 22일 00:00(한국 시간) 전에는 내용을 가리고 공개 예정 안내만 보여요.
-if(!REVEAL){
+// 미션 페이지 12/22 잠금: 지금은 꺼 둠. 다시 켜려면 MISSION_LOCK=true
+const MISSION_LOCK=false;
+if(MISSION_LOCK&&!REVEAL){
   const sec=document.querySelector('section[data-view=missions]');
   sec.classList.add('locked');
   sec.querySelector('.card').insertAdjacentHTML('afterbegin',`<div class="lockbox">
