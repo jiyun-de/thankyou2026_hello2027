@@ -140,22 +140,22 @@ section[data-view=home].on{padding:0;min-height:100vh;min-height:100dvh;display:
 /* timeline */
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:3px;background:var(--green);border-radius:3px}
-.tl li{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 18px;padding:0 0 22px 38px}
+.tl li{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 18px;padding:0 0 10px 38px}
 .tl li::before{content:"";position:absolute;left:0;top:5px;width:21px;height:21px;border-radius:50%;background:var(--card);border:3px solid var(--green);box-sizing:border-box}
 .tl li.key::before{background:var(--green)}
 .tl li.cur::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(242,193,78,.35)}
 .tl li.past{opacity:.5}
 .t-time{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.35;font-size:17px}
 .t-time small{display:block;font-weight:500;font-size:13px;color:var(--sub)}
-.t-body{border-bottom:1px solid var(--line);padding-bottom:18px}
+.t-body{border-bottom:1px solid var(--line);padding-bottom:10px}
 .tl li:last-child .t-body{border:0;padding-bottom:0}
 .t-body h3{margin:0;font-size:18px;font-weight:900;line-height:1.35}
 .t-body h3 em{font-style:normal;display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--red);color:var(--cream);margin-right:8px;vertical-align:2px}
-.t-loc{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--sub)}
+.t-loc{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--sub)}
 .t-loc::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--c)}
-.t-desc{margin:4px 0 0;font-size:15px}
+.t-desc{margin:2px 0 0;font-size:15px;line-height:1.5}
 .tl li.cur .t-body h3::after{content:"진행 중";display:inline-block;margin-left:8px;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--gold);color:#3a2a00;vertical-align:2px}
-@media(max-width:520px){.tl li{grid-template-columns:1fr;padding-left:34px}.t-time small{display:inline;margin-left:6px}}
+@media(max-width:520px){.tl li{grid-template-columns:1fr;gap:0;padding-left:34px}.t-time small{display:inline;margin-left:6px}}
 
 /* missions */
 .ms{display:grid;gap:16px}
