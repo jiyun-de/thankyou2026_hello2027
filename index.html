@@ -664,8 +664,8 @@ function tick(){
   if(isDay&&dl>0&&dl<=75){left.textContent=`마감까지 ${dl}분 남았어요`;left.classList.add('show')}else left.classList.remove('show');
 }
 // 미션 페이지: 12월 22일 00:00(한국 시간) 전에는 내용을 가리고 공개 예정 안내만 보여요.
-// 미션 페이지 잠금: 2026-12-22 16:00(한국 시간)에 자동 공개
-const MISSION_OPEN=Date.parse('2026-12-22T16:00:00+09:00');
+// 미션 페이지 잠금: 2026-12-17 13:00(한국 시간)에 자동 공개 (원래 계획: 2026-12-22 16:00)
+const MISSION_OPEN=Date.parse('2026-12-17T13:00:00+09:00');
 const MISSION_LOCKED=Date.now()<MISSION_OPEN;
 if(MISSION_LOCKED){
   const sec=document.querySelector('section[data-view=missions]');
@@ -673,8 +673,8 @@ if(MISSION_LOCKED){
   sec.querySelector('.card').insertAdjacentHTML('afterbegin',`<div class="lockbox">
     <span class="lk" aria-hidden="true">🎁</span>
     <h2>MISSION</h2>
-    <p class="lt">미션은 <b>12월 22일 오후 4시</b>에 공개돼요</p>
-    <p class="ls">나의 나라 확인하기와 세 가지 미션이 선물 상자 안에 담겨 있어요.<br>12월 22일 오후 4시에 이 페이지에서 바로 확인할 수 있어요.</p>
+    <p class="lt">미션은 <b>12월 17일 오후 1시</b>에 공개돼요</p>
+    <p class="ls">나의 나라 확인하기와 세 가지 미션이 선물 상자 안에 담겨 있어요.<br>12월 17일 오후 1시에 이 페이지에서 바로 확인할 수 있어요.</p>
     <p class="lc" id="lockCd"></p>
   </div>`);
   const cd=document.getElementById('lockCd');
