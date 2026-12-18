@@ -55,21 +55,19 @@ section[data-view].on{display:block}
 body.home .bgp{display:block}
 body.home>nav,body.home>footer{display:none}
 body.home main.wrap{max-width:none;padding:0}
-section[data-view=home].on{padding:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;background:url(poster-ext.webp) center calc(50% - 72px)/min(100%,760px) auto no-repeat,url(poster-ext.webp) center bottom/min(100%,760px) auto no-repeat}
-.chat{box-sizing:border-box;width:min(calc(100% - 32px),560px);height:116px;margin:12px auto 0;padding:12px 16px 12px 12px;display:flex;align-items:center;gap:14px;border-radius:16px;background:rgba(253,241,220,.96);box-shadow:0 10px 26px rgba(60,10,12,.3)}
-.chat img{width:92px;height:92px;flex:none;border-radius:8px;image-rendering:pixelated;background:#fff}
-.chat-t{display:flex;flex-direction:column;min-width:0;line-height:1.35}
-.chat-t b{font-size:17px;font-weight:900;color:#8B1E24}
-.chat-t span{font-size:13px;color:#4f5b55;margin:2px 0 8px;word-break:keep-all}
-.chat-t a{align-self:flex-start;padding:7px 14px;border-radius:999px;background:#1B4D3E;color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
-section[data-view=home].on{padding-bottom:16px}
+section[data-view=home].on{padding:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;background:url(poster-ext.webp) center center/min(100%,760px) auto no-repeat}
 .stage{position:relative;width:min(100%,760px);margin:0 auto;aspect-ratio:1415/2000;background:#8e1d1f url(poster-clean.webp) top center/100% auto no-repeat;container-type:inline-size}
 .ptitle{position:absolute;left:5.3%;top:2.2%;right:4%;color:#fdf1dc}
 .ptitle h1{margin:0;font-weight:900;font-size:6.6cqw;line-height:1.06;letter-spacing:-.02em;text-shadow:0 .3cqw 0 rgba(90,10,14,.25)}
 .ptitle small{margin-left:2.4cqw;font-weight:700;font-size:3cqw;letter-spacing:0;vertical-align:baseline}
+.qr{position:absolute;right:3.6%;top:2.2%;width:15cqw;display:flex;flex-direction:column;align-items:center;gap:1cqw;padding:1.2cqw;border-radius:2cqw;background:#fdf1dc;box-shadow:0 1cqw 3cqw rgba(60,10,12,.35);text-decoration:none}
+.qr img{display:block;width:100%;height:auto;border-radius:1cqw;image-rendering:pixelated}
+.qr span{font-size:max(10px,2.1cqw);font-weight:900;color:#8B1E24;text-align:center;white-space:nowrap;line-height:1.15;letter-spacing:-.02em}
 .hnav{position:absolute;left:5.3%;top:13.4%;display:flex;flex-wrap:wrap;gap:1.6cqw}
 .hnav a{display:inline-flex;align-items:center;min-height:max(40px,6.6cqw);padding:0 max(14px,3.4cqw);border-radius:999px;background:rgba(253,241,220,.96);color:var(--red);font-weight:900;font-size:max(14px,2.6cqw);text-decoration:none;box-shadow:0 4px 14px rgba(60,0,0,.35)}
 .hnav a[aria-current=page]{background:var(--green);color:#fff}
+@media(max-width:400px){.hnav a{padding:0 11px;font-size:13.5px;min-height:38px}}
+@media(max-width:340px){.hnav a{padding:0 8px;font-size:12.5px;min-height:36px}}
 .hnav a:hover{filter:brightness(1.05);transform:translateY(-1px)}
 /* info */
 .info{display:grid;gap:0}
@@ -407,11 +405,7 @@ section[data-view=info] .fine{margin:16px 0 0!important;font-size:14px;color:#4f
     <div class="stage" role="img" aria-label="Thank you 2026, Hello 2027 — 우리의 여정 포스터: 극장, 크리스마스 빌리지, 워크숍 공간이 그려진 눈 내리는 광안리 풍경과 타임테이블">
       <div class="ptitle"><h1>Thank you 2026,<br>Hello 2027<small>우리의 여정</small></h1></div>
       <div class="hnav" data-tabs></div>
-    </div>
-    <div class="chat">
-      <img src="kakao-qr.png" alt="오픈채팅방 입장 QR코드" width="88" height="88">
-      <div class="chat-t"><b>행사 오픈채팅방</b><span>QR코드를 스캔하거나 버튼을 눌러 입장해 주세요</span>
-        <a href="https://open.kakao.com/o/grF52W1i" target="_blank" rel="noopener">오픈채팅방 입장하기 →</a></div>
+      <a class="qr" href="https://open.kakao.com/o/grF52W1i" target="_blank" rel="noopener"><img src="kakao-qr.png" alt="오픈채팅방 입장 QR코드"><span>오픈채팅방<br>입장하기</span></a>
     </div>
   </section>
 
