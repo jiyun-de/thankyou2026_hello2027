@@ -354,13 +354,21 @@ section[data-view=info] .fine{margin:16px 0 0!important;font-size:14px;color:#4f
 section[data-view=info] .nav-addr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;color:#1f2a25}
 section[data-view=info] .copy{min-height:32px;padding:0 12px;border:1.5px solid #1B4D3E;border-radius:8px;background:#fff;color:#1B4D3E;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 section[data-view=info] .steps{list-style:none;counter-reset:st;margin:14px 0 0;padding:0;display:grid;gap:18px}
-section[data-view=info] .steps li{counter-increment:st;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px}
-section[data-view=info] .steps li::before{content:counter(st);grid-row:1/span 3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#8B1E24;color:#fff;font-weight:800;font-size:14px}
+section[data-view=info] .steps>li{counter-increment:st;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px}
+section[data-view=info] .steps>li::before{content:counter(st);grid-row:1/span 3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#8B1E24;color:#fff;font-weight:800;font-size:14px}
 section[data-view=info] .steps b{font-size:17px;line-height:1.4}
 section[data-view=info] .steps span{font-size:15px;color:#3a4540;line-height:1.6}
 section[data-view=info] .steps em{font-style:normal;font-weight:800}
 section[data-view=info] .steps .zoom{display:block;max-width:440px}section[data-view=info] .steps em.k{color:#111}section[data-view=info] .steps em.g{color:#4c8c1a}section[data-view=info] .steps em.y{color:#b88a00}section[data-view=info] .steps em.r{color:#c8102e}
 section[data-view=info] .steps img{display:block;width:100%;max-width:440px;height:auto;margin-top:8px;border-radius:10px;border:1px solid #e3ddd2}
+section[data-view=info] ul.pts,section[data-view=info] .lot ul.n{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+section[data-view=info] ul.pts li,section[data-view=info] .lot ul.n li{position:relative;padding-left:14px;line-height:1.55}
+section[data-view=info] ul.pts li::before,section[data-view=info] .lot ul.n li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
+section[data-view=info] .steps ul.pts{grid-column:2;margin:2px 0 0;font-size:15px;color:#3a4540}
+section[data-view=info] .lot ul.n{grid-column:1;margin:2px 0 0;font-size:14px;color:#a3262a}
+section[data-view=info] .warn ul.pts,section[data-view=info] .pnote ul.pts{margin-top:4px}
+section[data-view=info] .pnote::before,section[data-view=info] .warn::before{content:none}
+section[data-view=info] .fine ul.pts{margin:0}
 /* boarding pass */
 .tk-wrap{position:relative;max-width:680px;margin:clamp(34px,5vw,44px) auto 0;padding:9px;border-radius:24px;text-align:left;background:repeating-linear-gradient(-45deg,#8B1E24 0 11px,#fdf1dc 11px 17px,#1B4D3E 17px 28px,#fdf1dc 28px 34px);box-shadow:0 16px 40px rgba(60,10,12,.32)}
 .tk-in{position:relative;padding:clamp(26px,4vw,40px) clamp(14px,4vw,40px) clamp(18px,4vw,32px);border-radius:17px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 2px rgba(217,160,54,.9)}
@@ -437,33 +445,33 @@ section[data-view=info] .steps img{display:block;width:100%;max-width:440px;heig
         <article><h3>비용 처리</h3><div>
           <p class="big">식사와 주차비는 법인카드로</p>
           <p>팀별 점심, 크리스마스 빌리지 내 식사, 주차비를 법인카드로 처리해요.</p>
-          <p class="pnote" style="margin:10px 0 0">단, 영화의전당 주차장은 <b>16:00–18:00</b>에만 지원돼요. 18:00 이후 시간과 다른 주차장 이용 시 주차비는 지원되지 않아요.</p>
+          <div class="pnote" style="margin:10px 0 0"><ul class="pts"><li>영화의전당 주차장은 <b>16:00–18:00</b>에만 지원</li><li>18:00 이후 시간 · 다른 주차장은 지원되지 않아요</li></ul></div>
         </div></article>
         <article><h3>어댑터씨어터 뮤지컬 극장 찾기</h3><div>
           <p class="big">내비에 ‘CU 광안에이스점’을 검색하세요</p>
           <p class="nav-addr">부산 수영구 광남로 102 1층 102호 <button type="button" class="copy" data-copy="CU 광안에이스점">검색어 복사</button></p>
-          <p>어댑터씨어터 2관 입구는 CU 옆 좁은 골목 안에 있어서 찾기 어려워요. 아래 순서대로 와 주세요.</p>
+          <ul class="pts"><li>입구가 CU 옆 <b>좁은 골목 안</b>에 있어 찾기 어려워요</li><li>아래 순서대로 와 주세요</li></ul>
           <ol class="steps">
-            <li><b>CU 광안에이스점 앞에 도착</b><span>에이스로얄팰리스 건물 1층 모퉁이예요. 지도의 <em class="y">노란 별</em>이 CU, <em class="r">빨간 박스</em>는 주변 주차장이에요.</span><a href="adt-map.webp" target="_blank" rel="noopener" class="zoom"><img src="adt-map.webp" alt="CU 광안에이스점과 주변 주차장 위치 지도" loading="lazy" width="804" height="900"></a></li>
-            <li><b>CU 오른쪽 골목으로</b><span>‘유료주차장’ 표지판과 은행 ATM(은행공동365) 오른쪽, 80일간의 세계일주 포스터가 붙은 건물 사이로 들어가요.</span><a href="adt-street.webp" target="_blank" rel="noopener" class="zoom"><img src="adt-street.webp" alt="CU 오른쪽 소극장 가는 골목 방향" loading="lazy" width="840" height="637"></a></li>
-            <li><b>골목 안쪽 계단이 입구</b><span>ATM을 지나 골목 끝 <em class="r">빨간 별</em> 계단이 어댑터씨어터 2관 입구예요.</span><a href="adt-alley.webp" target="_blank" rel="noopener" class="zoom"><img src="adt-alley.webp" alt="골목 안쪽 어댑터씨어터 2관 입구 계단" loading="lazy" width="700" height="987"></a></li>
+            <li><b>CU 광안에이스점 앞에 도착</b><ul class="pts"><li>에이스로얄팰리스 건물 1층 모퉁이</li><li><em class="y">노란 별</em>: CU 광안에이스점</li><li><em class="r">빨간 박스</em>: 주변 주차장</li></ul><a href="adt-map.webp" target="_blank" rel="noopener" class="zoom"><img src="adt-map.webp" alt="CU 광안에이스점과 주변 주차장 위치 지도" loading="lazy" width="804" height="900"></a></li>
+            <li><b>CU 오른쪽 골목으로</b><ul class="pts"><li>‘유료주차장’ 표지판 · 은행 ATM(은행공동365) 오른쪽</li><li>80일간의 세계일주 포스터가 붙은 건물 사이로 진입</li></ul><a href="adt-street.webp" target="_blank" rel="noopener" class="zoom"><img src="adt-street.webp" alt="CU 오른쪽 소극장 가는 골목 방향" loading="lazy" width="840" height="637"></a></li>
+            <li><b>골목 안쪽 계단이 입구</b><ul class="pts"><li>ATM을 지나 골목 끝까지</li><li><em class="r">빨간 별</em> 계단 = 어댑터씨어터 2관 입구</li></ul><a href="adt-alley.webp" target="_blank" rel="noopener" class="zoom"><img src="adt-alley.webp" alt="골목 안쪽 어댑터씨어터 2관 입구 계단" loading="lazy" width="700" height="987"></a></li>
           </ol>
         </div></article>
         <article><h3>크리스마스 빌리지 집합 장소 찾기</h3><div>
           <p class="big">집합·티켓 배부 장소는 ‘비프힐 출구’예요</p>
           <p class="nav-addr">부산 해운대구 수영강변대로 120 (영화의전당) <button type="button" class="copy" data-copy="영화의전당">검색어 복사</button></p>
-          <p>비프힐은 영화의전당 안에 있는 건물이에요. 출구 앞에서 모여 티켓을 받고, 비프힐 안 식음존에서 조별 식사를 해요.</p>
+          <ul class="pts"><li>비프힐: 영화의전당 안에 있는 건물</li><li>비프힐 출구 앞에서 <b>집합 · 티켓 수령</b></li><li>조별 식사: 비프힐 안 식음존</li></ul>
           <ol class="steps">
-            <li><b>맵에서 비프힐 출구 확인</b><span>크리스마스 빌리지 맵의 <em class="k">검은 별</em>이 비프힐 출구(Exit)예요. 매표소 아래, 화장실·수유실 바로 위쪽이에요.</span><a href="biff-map.webp" target="_blank" rel="noopener" class="zoom"><img src="biff-map.webp" alt="크리스마스 빌리지 맵, 비프힐 출구 위치 표시" loading="lazy" width="1000" height="696"></a></li>
-            <li><b>‘BIFF HILL’ 간판 출입구에서 모여요</b><span>유리문 위에 ‘비프힐 BIFF HILL’ 간판이 있는 출입구예요. 옆에 BURR COFFEE가 있어요.</span><a href="biff-exit.webp" target="_blank" rel="noopener" class="zoom"><img src="biff-exit.webp" alt="비프힐 출입구" loading="lazy" width="900" height="607"></a></li>
-            <li><b>차로 오면 지하 주차장 D·E 기둥 쪽으로</b><span>영화의전당 지하 주차장의 연두색 기둥 <em class="g">D·E</em> 근처가 비프힐 건물이에요. 정면 출입구로 들어가 1층 비프힐 출구로 오면 돼요.</span><a href="biff-park.webp" target="_blank" rel="noopener" class="zoom"><img src="biff-park.webp" alt="영화의전당 지하 주차장 D, E 기둥과 비프힐 출입구" loading="lazy" width="900" height="499"></a></li>
-            <li><b>식사는 비프힐 안 식음존에서</b><span>비프힐 건물 안에 긴 테이블이 놓인 실내 취식 공간(EATING AREA)이 있어요.</span><a href="biff-hall.webp" target="_blank" rel="noopener" class="zoom"><img src="biff-hall.webp" alt="비프힐 내부 취식 장소" loading="lazy" width="900" height="547"></a></li>
+            <li><b>맵에서 비프힐 출구 확인</b><ul class="pts"><li><em class="k">검은 별</em> = 비프힐 출구(Exit)</li><li>위치: 매표소 아래, 화장실·수유실 바로 위</li></ul><a href="biff-map.webp" target="_blank" rel="noopener" class="zoom"><img src="biff-map.webp" alt="크리스마스 빌리지 맵, 비프힐 출구 위치 표시" loading="lazy" width="1000" height="696"></a></li>
+            <li><b>‘BIFF HILL’ 간판 출입구에서 모여요</b><ul class="pts"><li>유리문 위 ‘비프힐 BIFF HILL’ 간판</li><li>바로 옆에 BURR COFFEE</li></ul><a href="biff-exit.webp" target="_blank" rel="noopener" class="zoom"><img src="biff-exit.webp" alt="비프힐 출입구" loading="lazy" width="900" height="607"></a></li>
+            <li><b>차로 오면 지하 주차장 D·E 기둥 쪽으로</b><ul class="pts"><li>지하 주차장 연두색 기둥 <em class="g">D·E</em> 근처 = 비프힐 건물</li><li>정면 출입구로 들어가 1층 비프힐 출구로</li></ul><a href="biff-park.webp" target="_blank" rel="noopener" class="zoom"><img src="biff-park.webp" alt="영화의전당 지하 주차장 D, E 기둥과 비프힐 출입구" loading="lazy" width="900" height="499"></a></li>
+            <li><b>식사는 비프힐 안 식음존에서</b><ul class="pts"><li>비프힐 건물 안 실내 취식 공간(EATING AREA)</li><li>긴 테이블과 벤치가 놓여 있어요</li></ul><a href="biff-hall.webp" target="_blank" rel="noopener" class="zoom"><img src="biff-hall.webp" alt="비프힐 내부 취식 장소" loading="lazy" width="900" height="547"></a></li>
           </ol>
         </div></article>
         <article><h3>주차</h3><div>
-          <p class="warn"><b>주차장이 붐빌 수 있어요.</b> 연말 시즌이라 광안리와 센텀 일대 주차장이 빨리 찰 수 있어요. 여유 있게 출발하고, 가능하면 카풀이나 대중교통을 이용해 주세요.</p>
+          <div class="warn"><b>주차장이 붐빌 수 있어요</b><ul class="pts"><li>연말 시즌이라 광안리·센텀 일대 주차장이 빨리 차요</li><li>여유 있게 출발해 주세요</li><li>가능하면 카풀이나 대중교통을 이용해 주세요</li></ul></div>
           <div id="park"></div>
-          <p class="fine">요금은 네이버 지도와 주차 앱, 이용 후기 기준이에요. 카드 결제 가능 여부는 확인되지 않았으니 현장 정산기나 관리인에게 확인해 주세요.</p>
+          <div class="fine"><ul class="pts"><li>요금: 네이버 지도 · 주차 앱 · 이용 후기 기준</li><li>카드 결제 가능 여부는 현장 정산기나 관리인에게 확인해 주세요</li></ul></div>
         </div></article>
         <article><h3>옷차림</h3><div>
           <p class="big">따뜻하게 입고 오세요</p>
@@ -554,12 +562,12 @@ const T=[
 ];
 const nv=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
 const PARK=[
-  {j:'여정 1',t:'어댑터씨어터 2관',addr:'내비 검색: CU 광안에이스점 (부산 수영구 광남로 102 1층 102호)',note:'주차장 위치는 ③번 지도의 빨간 박스를 참고해 주세요. CU 주변 블록에 공영·사설 주차장이 모여 있어요.',lots:[
+  {j:'여정 1',t:'어댑터씨어터 2관',addr:'내비 검색: CU 광안에이스점 (부산 수영구 광남로 102 1층 102호)',note:['위치: ③번 지도의 빨간 박스','CU 주변 블록에 공영·사설 주차장이 모여 있어요'],lots:[
     {n:'수영구광안공영주차장',d:'공영',a:'부산 수영구 남천바다로33번길 77 (지도의 ‘공영’ 표시)',f:'120분 3,600원',x:'공영주차장이라 자주 만차예요',u:'https://naver.me/5UEcN4WO'},
     {n:'CU 주변 사설 주차장',d:'사설',a:'CU 광안에이스점 주변 (지도의 빨간 박스)',f:'30분 3,000원',u:nv('CU 광안에이스점')}
   ]},
-  {j:'여정 2',t:'크리스마스 빌리지',addr:'부산 해운대구 수영강변대로 120 (영화의전당)',note:'영화의전당 주차장은 16:00–18:00에만 주차 지원이 돼요. 18:00 이후 시간과 다른 주차장은 지원되지 않아요.',lots:[
-    {n:'영화의전당 주차장',d:'지하',a:'부산 해운대구 수영강변대로 120',f:'16:00–18:00 주차 지원 (18:00 이후 지원 불가)',ok:1,x:'팁: 지하 주차장 연두색 기둥 D·E 근처가 비프힐 건물이에요. 비프힐 1층 출입구가 집합 장소예요.',u:nv('영화의전당 주차장')},
+  {j:'여정 2',t:'크리스마스 빌리지',addr:'부산 해운대구 수영강변대로 120 (영화의전당)',note:['영화의전당 주차장: 16:00–18:00에만 주차 지원','18:00 이후 시간은 지원 불가','다른 주차장은 지원 불가'],lots:[
+    {n:'영화의전당 주차장',d:'지하',a:'부산 해운대구 수영강변대로 120',f:'16:00–18:00 주차 지원 (18:00 이후 지원 불가)',ok:1,x:['팁: 지하 연두색 기둥 D·E 근처 = 비프힐 건물','비프힐 1층 출입구가 집합 장소','크리스마스 빌리지 기간이라 자리가 부족할 수 있어요'],u:nv('영화의전당 주차장')},
     {n:'뮤지엄원 주차장',d:'유료',a:'부산 해운대구 센텀서로 20',f:'30분 2,000원 · 하루 최대 40,000원',x:'주차 지원 안 돼요',u:'https://naver.me/I55u97S3'},
     {n:'신세계백화점 야외 주차장',d:'유료',a:'부산 해운대구 우동 1492',f:'30분 1,500원 · 6시간 12,000원',x:'주차 지원 안 돼요',u:'https://naver.me/xvCmhxTz'},
     {n:'APEC나루공원 주차장',d:'유료',a:'부산 해운대구 수영강변대로 93',f:'10분 300원 · 1일 8,000원',x:'주차 지원 안 돼요',u:'https://naver.me/GJTikHKw'}
@@ -627,7 +635,7 @@ tl.innerHTML=T.map((x,i)=>`<li id="t${i}" class="${x.k?'key':''}">
     ${x.d?`<p class="t-desc">${esc(x.d)}</p>`:''}
     ${x.link?'<p class="t-desc"><a href="#missions">미션 보기 →</a></p>':''}
   </div></li>`).join('');
-document.getElementById('park').innerHTML=PARK.map(p=>`<div class="pl"><h4><em>${p.j}</em>${esc(p.t)}</h4><p class="addr">${esc(p.addr)}</p>${p.note?`<p class="pnote">${esc(p.note)}</p>`:''}<div class="lots">${p.lots.map(l=>`<div class="lot"><b>${esc(l.n)}${l.d?`<small>${esc(l.d)}</small>`:''}</b><span class="a">${esc(l.a)}</span><span class="f${l.ok?' ok':''}">${esc(l.f)}</span>${l.x?`<span class="n">${esc(l.x)}</span>`:''}<a href="${esc(l.u)}" target="_blank" rel="noopener">지도 ↗</a></div>`).join('')}</div></div>`).join('');
+document.getElementById('park').innerHTML=PARK.map(p=>`<div class="pl"><h4><em>${p.j}</em>${esc(p.t)}</h4><p class="addr">${esc(p.addr)}</p>${p.note?`<div class="pnote"><ul class="pts">${[].concat(p.note).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}<div class="lots">${p.lots.map(l=>`<div class="lot"><b>${esc(l.n)}${l.d?`<small>${esc(l.d)}</small>`:''}</b><span class="a">${esc(l.a)}</span><span class="f${l.ok?' ok':''}">${esc(l.f)}</span>${l.x?`<ul class="n">${[].concat(l.x).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<a href="${esc(l.u)}" target="_blank" rel="noopener">지도 ↗</a></div>`).join('')}</div></div>`).join('');
 
 let done={};try{done=JSON.parse(localStorage.getItem('ty2026-missions')||'{}')}catch(e){}
 const ms=document.getElementById('ms');
