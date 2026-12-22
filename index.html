@@ -403,6 +403,12 @@ section[data-view=info] .fine ul.pts{margin:0}
 .tk-stamp{position:absolute;right:clamp(16px,5vw,34px);top:40%;transform:rotate(-12deg) scale(2.2);opacity:0;padding:4px 12px;border:3px solid #E1002C;border-radius:8px;color:#E1002C;font-weight:900;font-size:clamp(16px,4vw,22px);letter-spacing:.12em;pointer-events:none}
 .ticket.issued .tk-stamp{animation:tkStamp .5s cubic-bezier(.2,1.4,.4,1) .35s forwards}
 .ticket.issued #tkCode,.ticket.issued #tkTo{animation:tkFlip .6s ease-out}
+.tk-lead{position:absolute;left:34%;top:50%;width:clamp(104px,30vw,132px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:50%;border:5px double #8B1E24;color:#8B1E24;background:#fdf1dc;box-shadow:0 0 0 3px #fdf1dc,0 4px 14px rgba(59,34,25,.25);transform:translate(-50%,-50%) rotate(10deg) scale(2.4);opacity:0;pointer-events:none;text-align:center;line-height:1.1}
+.tk-lead small{font-size:clamp(9px,2.4vw,11px);font-weight:900;letter-spacing:.12em}
+.tk-lead b{font-size:clamp(19px,5.4vw,24px);font-weight:900;letter-spacing:.02em;padding:2px 0;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.ticket.issued.lead .tk-lead{animation:tkLead .5s cubic-bezier(.2,1.4,.4,1) .95s forwards}
+@keyframes tkLead{to{opacity:1;transform:translate(-50%,-50%) rotate(10deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.ticket.issued.lead .tk-lead{animation:none;opacity:1;transform:translate(-50%,-50%) rotate(10deg)}}
 @keyframes tkStamp{to{opacity:.85;transform:rotate(-12deg) scale(1)}}
 @keyframes tkFlip{0%{opacity:0;transform:translateY(-14px)}100%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ticket.issued .tk-stamp{animation:none;opacity:.85;transform:rotate(-12deg)}.ticket.issued #tkCode,.ticket.issued #tkTo{animation:none}}
@@ -526,6 +532,7 @@ section[data-view=info] .fine ul.pts{margin:0}
           <b class="tk-air">DRB</b>
         </div>
         <span class="tk-stamp" aria-hidden="true">ISSUED</span>
+        <span class="tk-lead" aria-hidden="true"><small>★ MISSION ★</small><b>미션 팀장</b><small>LEADER</small></span>
       </form>
       <button type="submit" form="grpForm" class="tk-btn">티켓 발권 ✈️</button>
       <p class="grp-out" id="grpOut" role="status" aria-live="polite"></p>
@@ -594,12 +601,12 @@ const GROUPS={"1ea9a49dfa8c0d84":"파리팀","1a4409ec5988713a":"파리팀","a9a
   const hash=async v=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ty2026:'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)};
   const C={'파리':['🇫🇷','프랑스 파리','PAR','프랑스'],'수에즈':['🇪🇬','이집트 수에즈','SUZ','이집트'],'뭄바이':['🇮🇳','인도 뭄바이','BOM','인도'],'콜카타':['🇮🇳','인도 콜카타','CCU','인도'],'싱가포르':['🇸🇬','싱가포르','SIN',''],'홍콩':['🇭🇰','홍콩','HKG',''],'상하이':['🇨🇳','중국 상하이','SHA','중국'],'요코하마':['🇯🇵','일본 요코하마','YOK','일본'],'샌프란시스코':['🇺🇸','미국 샌프란시스코','SFO','미국'],'뉴욕':['🇺🇸','미국 뉴욕','NYC','미국']};
   const tk=f,to=document.getElementById('tkTo'),code=document.getElementById('tkCode');
-  const reset=()=>{tk.classList.remove('issued');to.textContent='DESTINATION';code.textContent='???'};
+  const reset=()=>{tk.classList.remove('issued','lead');to.textContent='DESTINATION';code.textContent='???'};
   inp.addEventListener('input',()=>{if(tk.classList.contains('issued'))reset();out.className='grp-out';out.textContent=''});
   const issue=(g,lead)=>{
     const city=String(g).replace(/팀$/,''),c=C[city]||['🌍',city,'✈︎',''];
     reset();to.textContent=c[1];code.textContent=c[2];
-    void tk.offsetWidth;tk.classList.add('issued');
+    void tk.offsetWidth;tk.classList.add('issued');if(lead)tk.classList.add('lead');
     out.className='grp-out ok';out.innerHTML='';const sp=document.createElement('span');sp.textContent='🛂 나의 여행지는';const b=document.createElement('b');b.textContent=c[0]+' '+g+(c[3]?' ('+c[3]+')':'');out.append(sp,b);
     if(lead){const l=document.createElement('em');l.className='lead';l.textContent='⭐ 미션 팀장이에요';out.append(l)}
   };
