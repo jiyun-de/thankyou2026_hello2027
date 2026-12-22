@@ -283,6 +283,7 @@ body:not(.home) footer{text-shadow:0 1px 8px rgba(70,10,12,.6)}
 .grp-out:empty{display:none}
 .grp-out.ok{display:inline-flex;align-items:baseline;gap:10px;padding:12px 18px;border-radius:14px;background:#8B1E24;color:#fdf1dc;font-weight:700;box-shadow:0 0 0 3px #D9A036 inset}
 .grp-out.ok b{font-size:28px;font-weight:900;color:#fff}
+.grp-out.ok .lead{flex-basis:100%;margin-top:6px;font-style:normal;font-size:15px;font-weight:900;color:#3b2219;background:#D9A036;border-radius:999px;padding:5px 12px;width:fit-content;flex-grow:0}
 .grp-out.no{color:#8B1E24;font-weight:700}
 .grp-out.wait{color:var(--sub);font-weight:700}
 .grp-note{margin:0 0 8px;font-size:14px;font-weight:700;color:#1B4D3E}
@@ -582,6 +583,8 @@ const M=[
 // 패들렛 링크: 아래 따옴표 안에 주소를 넣으면 모든 버튼이 연결돼요.
 const PADLET='https://padlet.com/info_76jb/thank-you-2026-hello-2027-s026fb0fit0axq24l8qu';
 /* 나라(랜덤 조) 명단: 이름은 그대로 저장하지 않고 sha256('ty2026:'+이름) 앞 16자리로 바꿔 넣어요. 값은 나라 이름(예: '🇫🇷 프랑스'). 비어 있으면 '준비 중' 안내가 나와요. */
+/* 미션 팀장: 같은 방식의 해시 목록 */
+const LEAD=new Set(["a9a10857b046f319", "69068eb6eb63080c", "f9c36cfda2d327b2", "e49170b0f75628f7", "d652bd6de9e5c8a1", "810c6d41db7d6757", "0941235268e8fa7c", "96191b7d12e7943d", "263cac35f2847fd5", "35b09401245b0e13"]);
 const GROUPS={"1ea9a49dfa8c0d84":"파리팀","1a4409ec5988713a":"파리팀","a9a10857b046f319":"파리팀","c4e26fc62c0805e2":"파리팀","bc23a2af72e4776f":"파리팀","f7464490dcdafbe5":"파리팀","863b23b9700a73b0":"파리팀","69068eb6eb63080c":"수에즈팀","29717619002b8189":"수에즈팀","1bdfa6eac870134e":"수에즈팀","4d2bed2ffc1f08c7":"수에즈팀","a6259ce248356c5b":"수에즈팀","7b5ae4389330ca8f":"수에즈팀","3718d15f171601c3":"수에즈팀","42d31d1086d558f9":"수에즈팀","273354d352c16845":"뭄바이팀","1efee412d87e35f4":"뭄바이팀","f9c36cfda2d327b2":"뭄바이팀","f3d5357ab76899bb":"뭄바이팀","c8a4716d2e8ba996":"뭄바이팀","4dd9b579a7d5816a":"뭄바이팀","dbb63a580b10e28c":"뭄바이팀","b872c58abd43362f":"뭄바이팀","e702dbc1f00cce58":"콜카타팀","fda4e2c4f470da58":"콜카타팀","e49170b0f75628f7":"콜카타팀","e27f1f533f4c6496":"콜카타팀","134345b12b2ae01a":"콜카타팀","7627814d51a73cae":"콜카타팀","2d3565eaef41d879":"콜카타팀","d652bd6de9e5c8a1":"싱가포르팀","784dc0778d24c10c":"싱가포르팀","be287c16e0df862c":"싱가포르팀","0de03f025ad5d603":"싱가포르팀","8701ddf151aa51af":"싱가포르팀","3b457baf2560253e":"싱가포르팀","86b630e3ee2eac31":"싱가포르팀","0578fc8180669ae8":"홍콩팀","1f0ea1c2732175ac":"홍콩팀","810c6d41db7d6757":"홍콩팀","56e3e848f9bb078d":"홍콩팀","27d84ef5d5cfab5d":"홍콩팀","c78546ceac710a77":"홍콩팀","93b508d4340ab89c":"홍콩팀","a5075e13e1a1c05c":"상하이팀","725edb4073b7444e":"상하이팀","11c5f23097186da2":"상하이팀","afd03bf0b97db14c":"상하이팀","0941235268e8fa7c":"상하이팀","78f4509b10a2cb5f":"상하이팀","dad23067dc3685a1":"상하이팀","e35b31e1db16d687":"상하이팀","2f86ee8dc73d8394":"요코하마팀","96191b7d12e7943d":"요코하마팀","ed4f0964878e5eb9":"요코하마팀","f3fa4d8e9eb24d54":"요코하마팀","65687b240712e3c3":"요코하마팀","7c0a925b8078b141":"요코하마팀","602a49a1dc63cf80":[["환경안전담당","요코하마팀"],["Culture팀","샌프란시스코팀"]],"f1cd03c95b9afaf7":"요코하마팀","f127090725b83154":"샌프란시스코팀","52b4272a0608338b":"샌프란시스코팀","977c8fa745efdec6":"샌프란시스코팀","d033908974736148":"샌프란시스코팀","aaa22cac33dec020":"샌프란시스코팀","263cac35f2847fd5":"샌프란시스코팀","ca36dcf3887ccbc2":"샌프란시스코팀","c179dfb2b20230c0":"뉴욕팀","ff92eb6d01056ed9":"뉴욕팀","cdcd9ae61d59162e":"뉴욕팀","f7dfd348a1deed56":"뉴욕팀","32c487d5bab560b2":"뉴욕팀","857cbcd24969363e":"뉴욕팀","35b09401245b0e13":"뉴욕팀","c9fd6a77654e0000":"뉴욕팀"};
 (()=>{
   const f=document.getElementById('grpForm'),inp=document.getElementById('grpId'),out=document.getElementById('grpOut');
@@ -593,18 +596,19 @@ const GROUPS={"1ea9a49dfa8c0d84":"파리팀","1a4409ec5988713a":"파리팀","a9a
   const tk=f,to=document.getElementById('tkTo'),code=document.getElementById('tkCode');
   const reset=()=>{tk.classList.remove('issued');to.textContent='DESTINATION';code.textContent='???'};
   inp.addEventListener('input',()=>{if(tk.classList.contains('issued'))reset();out.className='grp-out';out.textContent=''});
-  const issue=g=>{
+  const issue=(g,lead)=>{
     const city=String(g).replace(/팀$/,''),c=C[city]||['🌍',city,'✈︎',''];
     reset();to.textContent=c[1];code.textContent=c[2];
     void tk.offsetWidth;tk.classList.add('issued');
     out.className='grp-out ok';out.innerHTML='';const sp=document.createElement('span');sp.textContent='🛂 나의 여행지는';const b=document.createElement('b');b.textContent=c[0]+' '+g+(c[3]?' ('+c[3]+')':'');out.append(sp,b);
+    if(lead){const l=document.createElement('em');l.className='lead';l.textContent='⭐ 미션 팀장이에요';out.append(l)}
   };
   f.addEventListener('submit',async e=>{
     e.preventDefault();
     const id=norm(inp.value);out.className='grp-out';reset();
     if(!id){out.classList.add('no');out.textContent='PASSENGER 칸에 성함을 입력해 주세요.';inp.focus();return;}
     if(!Object.keys(map).length){out.classList.add('wait');out.textContent='나라 명단을 준비 중이에요. 크리스마스 빌리지에 도착하면 확인해 주세요.';return;}
-    const g=map[await hash(id)];
+    const hid=await hash(id),g=map[hid];
     if(g==null){out.classList.add('no');out.textContent='탑승객 명단에서 성함을 찾을 수 없어요. 다시 확인해 주세요.';return;}
     if(g==='?'){out.classList.add('wait');out.textContent='명단을 확인하고 있어요. 현장 스태프에게 문의해 주세요.';return;}
     if(Array.isArray(g)){
@@ -614,7 +618,7 @@ const GROUPS={"1ea9a49dfa8c0d84":"파리팀","1a4409ec5988713a":"파리팀","a9a
       g.forEach(([d,t])=>{const bt=document.createElement('button');bt.type='button';bt.textContent=d;bt.onclick=()=>issue(t);row.append(bt)});
       out.append(row);return;
     }
-    issue(g);
+    issue(g,LEAD.has(hid));
   });
 })();
 const ICONS=['<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 14c-3 4 3 6 0 10M32 10c-3 4 3 6 0 10M42 14c-3 4 3 6 0 10" stroke="#b7a99a" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="50" rx="27" ry="6" fill="#fdf1dc" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 32h46c0 12-10 20-23 20S9 44 9 32Z" fill="#d8322f" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 36h42" stroke="#fdf1dc" stroke-width="3"/><ellipse cx="32" cy="32" rx="23" ry="5" fill="#f2c14e" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="31" r="2.6" fill="#3a8a4f"/><circle cx="37" cy="32" r="2.4" fill="#e2483f"/><path d="M44 26l14-18M48 28l14-17" stroke="#3b2219" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>','<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="24" width="36" height="28" rx="5" fill="#2f7a5f" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 32l14-8v28l-14-8Z" fill="#1d5c48" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="38" r="8" fill="#fdf1dc" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="38" r="3.4" fill="#3b2219"/><circle cx="12" cy="29" r="2" fill="#e2483f"/><g stroke="#3b2219" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M46 4v16M39 8l14 8M39 16l14-8"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M46 4v16M39 8l14 8M39 16l14-8"/></g></svg>','<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="38" rx="5" fill="#fdf1dc" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 19l25 19 25-19" fill="none" stroke="#3b2219" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 52l18-16M57 52 39 36" fill="none" stroke="#3b2219" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 44c-6-4-9-7-9-10a4 4 0 0 1 9-2 4 4 0 0 1 9 2c0 3-3 6-9 10Z" fill="#d8322f" stroke="#3b2219" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 4l1.8 4.4 4.7.4-3.6 3 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3 4.7-.4Z" fill="#f2c14e" stroke="#3b2219" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>'];
